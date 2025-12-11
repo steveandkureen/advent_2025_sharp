@@ -11,6 +11,7 @@ namespace Advent_2025_sharp.days
         public string Data { get; set; } = string.Empty;
         public char[][] Map { get; set; }
         public bool IsHard { get; }
+        public Dictionary<Point, long> Cache = new Dictionary<Point, long>();
         public Day7(string data, bool isHard)
         {
             Data = data;
@@ -36,7 +37,7 @@ namespace Advent_2025_sharp.days
             if (IsHard)
             {
                 var tachyon = new List<int>();
-                for (int i = 0; i < Map.Count(); i++)
+                for (long i = 0; i < Map.Count(); i++)
                 {
                     tachyon.Add(-1);
                 }
@@ -45,7 +46,8 @@ namespace Advent_2025_sharp.days
             return FixTeleporterEasy();
         }
 
-        public int FixTeleporterHard(List<int> tachyon, int row, int splits)
+        public long FixTeleporterHard(List<int> tachyon, int row, long splits)
+
         {
             for (var r = row; r < Map.Count(); r++)
             {
@@ -69,22 +71,33 @@ namespace Advent_2025_sharp.days
                         }
                         else
                         {
+                            if (Cache.ContainsKey(new Point(r,c)))
+                            {
+                                Console.WriteLine($"Cache Used: {Cache[new Point(r,c)]}");
+                                return splits + Cache[new Point(r,c)];
+                            }
+                            long newSplits = 0;
                             if (c > 0)
                             {
                                 var left = tachyon.ToArray().ToList();
                                 left[r] = (c - 1);
-                                splits = FixTeleporterHard(left, r + 1, splits);
+                                newSplits = FixTeleporterHard(left, r + 1, splits);
                             }
                             if (c < Map[r].Length - 1)
                             {
                                 var right = tachyon.ToArray().ToList();
                                 right[r] = (c + 1);
-                                splits = FixTeleporterHard(right, r + 1, splits);
+                                newSplits = FixTeleporterHard(right, r + 1, newSplits);
                             }
                             if (r == Map.Length - 1)
                             {
                                 //OutputMap(Map, tachyon);
-                                splits++;
+                                newSplits++;
+                            }
+                            if (newSplits != splits)
+                            {
+                                Cache.Add(new Point(r, c), newSplits - splits );
+                                splits = newSplits;
                             }
                             break;
                         }
@@ -94,7 +107,7 @@ namespace Advent_2025_sharp.days
             return splits;
         }
 
-        private void OutputMap(char[][] map, List<int> tachyon)
+        private void OutputMap(char[][] map, List<long> tachyon)
         {
             for (var r = 0; r < Map.Count(); r++)
             {
@@ -162,7 +175,7 @@ namespace Advent_2025_sharp.days
                 i++;
             }
             Console.WriteLine("No start found");
-            throw new InvalidOperationException("No start point found");
+            throw new InvalidOperationException("No start polong found");
         }
     }
 }

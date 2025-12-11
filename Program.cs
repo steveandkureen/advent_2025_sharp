@@ -40,6 +40,10 @@ switch (day)
         var day7 = new Day7(data, isHard);
         result = day7.FixTeleporter();
         break;
+    case 8:
+        var day8 = new Day8(data, isHard);
+        result = day8.LinkJunctionBoxes();
+        break;
 }
 
 Console.WriteLine($"Solution: {result} ");

@@ -1,0 +1,19 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "type": "dotnet",
+      "task": "build2",
+      "group": "build",
+      "problemMatcher": [],
+      "label": "dotnet: build"
+    },
+    {
+      "type": "dotnet",
+      "task": "watch Advent_2025_sharp",
+      "file": "C:\\Users\\steve\\projects\\advent_2025_sharp\\Advent_2025_sharp\\Advent_2025_sharp.csproj",
+      "problemMatcher": [],
+      "label": "dotnet: watch Advent_2025_sharp"
+    }
+  ]
+}
